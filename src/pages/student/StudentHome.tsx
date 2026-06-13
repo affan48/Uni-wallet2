@@ -1,12 +1,15 @@
-import { Wallet2, ScanLine, BellRing, ArrowRight, TrendingUp, Award } from 'lucide-react';
+import { ScanLine, BellRing, ArrowRight, TrendingUp, Award } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import { currentUser, menuItems, mockOrders } from '@/data/mockData';
+import { currentUser, menuItems } from '@/data/mockData';
 import MenuCard from '@/components/student/MenuCard';
 
+import { useOrders } from '@/contexts/OrderContext';
+
 const StudentHome = () => {
+  const { orders } = useOrders();
   const popularItems = menuItems.slice(0, 4);
-  const activeOrder = mockOrders.find(o => o.status !== 'collected' && o.userId === currentUser.id);
+  const activeOrder = orders.find(o => o.status !== 'collected' && o.userId === currentUser.id);
 
   return (
     <div className="pb-24 px-4 pt-6 space-y-6">
@@ -24,36 +27,6 @@ const StudentHome = () => {
         </Button>
       </div>
 
-      {/* Wallet Card */}
-      <div className="bg-primary rounded-3xl p-6 text-primary-foreground relative overflow-hidden shadow-xl">
-        {/* Decorative Elements */}
-        <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/4 blur-2xl" />
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-gold/20 rounded-full translate-y-1/2 -translate-x-1/4 blur-2xl" />
-        
-        <div className="relative z-10">
-          <div className="flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center backdrop-blur-sm">
-              <Wallet2 className="w-5 h-5" />
-            </div>
-            <span className="text-sm font-semibold text-white/90">Wallet Balance</span>
-          </div>
-          <div className="flex items-end justify-between">
-            <div>
-              <p className="font-display text-4xl font-extrabold">Rs. {currentUser.walletBalance}</p>
-              <div className="flex items-center gap-2 mt-2">
-                <span className="px-2.5 py-1 rounded-full bg-success/20 text-success text-xs font-semibold">
-                  Credit: Rs. {currentUser.creditLimit - currentUser.creditUsed}
-                </span>
-              </div>
-            </div>
-            <Link to="/student/wallet">
-              <Button size="sm" className="bg-white/20 hover:bg-white/30 text-white border-0 backdrop-blur-sm font-semibold">
-                Top Up
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </div>
 
       {/* Quick Actions */}
       <div className="grid grid-cols-2 gap-4">

@@ -1,14 +1,44 @@
-import { Minus, Plus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { Minus, Plus, Trash2, ShoppingBag, ArrowRight, Banknote, CreditCard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/contexts/CartContext';
+import { useOrders } from '@/contexts/OrderContext';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
 const StudentCart = () => {
   const { items, updateQuantity, removeItem, total, clearCart } = useCart();
+  const { addOrder } = useOrders(); // Added useOrders
   const navigate = useNavigate();
 
+  const [paymentMethod, setPaymentMethod] = useState<'cod' | 'stripe'>('cod');
+  const [isProcessing, setIsProcessing] = useState(false);
+
   const handleCheckout = () => {
+    if (paymentMethod === 'stripe') {
+      setIsProcessing(true);
+      toast.info('Redirecting to Stripe checkout...');
+      // Simulate Stripe redirect and return
+      setTimeout(() => {
+        addOrder({
+          items,
+          total,
+          paymentMethod: 'stripe',
+        });
+        toast.success('Payment successful! Order placed! 🎉');
+        clearCart();
+        setIsProcessing(false);
+        navigate('/student/orders');
+      }, 1500);
+      return;
+    }
+
+    addOrder({
+      items,
+      total,
+      paymentMethod: 'cod',
+    });
+    
     toast.success('Order placed successfully! 🎉');
     clearCart();
     navigate('/student/orders');
@@ -106,9 +136,46 @@ const StudentCart = () => {
             <span className="font-display font-bold text-lg text-foreground">Total</span>
             <span className="font-display font-extrabold text-2xl text-primary">Rs. {total}</span>
           </div>
-          <Button variant="hero" size="xl" className="w-full" onClick={handleCheckout}>
-            Proceed to Checkout
-            <ArrowRight className="w-5 h-5 ml-2" />
+          
+          {/* Payment Method Selection */}
+          <div className="pt-2 pb-2">
+            <p className="text-sm font-semibold text-foreground mb-3">Select Payment Method</p>
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                onClick={() => setPaymentMethod('cod')}
+                className={`flex flex-col items-center justify-center p-3 rounded-xl border-2 transition-all ${
+                  paymentMethod === 'cod' 
+                    ? 'border-primary bg-primary/5 text-primary' 
+                    : 'border-border bg-card text-muted-foreground hover:border-primary/50'
+                }`}
+              >
+                <Banknote className="w-6 h-6 mb-2" />
+                <span className="text-xs font-bold">Cash on Delivery</span>
+              </button>
+              
+              <button
+                onClick={() => setPaymentMethod('stripe')}
+                className={`flex flex-col items-center justify-center p-3 rounded-xl border-2 transition-all ${
+                  paymentMethod === 'stripe' 
+                    ? 'border-primary bg-primary/5 text-primary' 
+                    : 'border-border bg-card text-muted-foreground hover:border-primary/50'
+                }`}
+              >
+                <CreditCard className="w-6 h-6 mb-2" />
+                <span className="text-xs font-bold">Pay with Card</span>
+              </button>
+            </div>
+          </div>
+
+          <Button 
+            variant="hero" 
+            size="xl" 
+            className="w-full" 
+            onClick={handleCheckout}
+            disabled={isProcessing}
+          >
+            {isProcessing ? 'Processing...' : 'Proceed to Checkout'}
+            {!isProcessing && <ArrowRight className="w-5 h-5 ml-2" />}
           </Button>
         </div>
       </div>

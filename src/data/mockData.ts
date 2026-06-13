@@ -11,6 +11,22 @@ export interface MenuItem {
   preparationTime: number;
 }
 
+export interface Ingredient {
+  id: string;
+  name: string;
+  unit: string;
+  currentStock: number;
+  minStockLevel: number;
+}
+
+export interface Recipe {
+  menuItemId: string;
+  ingredients: {
+    ingredientId: string;
+    quantity: number;
+  }[];
+}
+
 export interface CartItem extends MenuItem {
   quantity: number;
 }
@@ -21,9 +37,11 @@ export interface Order {
   total: number;
   status: 'placed' | 'paid' | 'accepted' | 'preparing' | 'ready' | 'collected';
   createdAt: Date;
+  estimatedReadyTime?: Date;
   userId: string;
   userName: string;
-  paymentMethod: 'wallet' | 'qr' | 'credit';
+  paymentMethod: 'cod' | 'stripe' | 'unpaid';
+  tableNumber?: string;
 }
 
 export interface Transaction {
@@ -39,10 +57,6 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  role: 'student' | 'vendor' | 'kitchen' | 'admin';
-  walletBalance: number;
-  creditLimit: number;
-  creditUsed: number;
 }
 
 export const categories = [
@@ -167,6 +181,89 @@ export const menuItems: MenuItem[] = [
   },
 ];
 
+export const mockIngredients: Ingredient[] = [
+  { id: 'ing1', name: 'Eggs', unit: 'pcs', currentStock: 50, minStockLevel: 20 },
+  { id: 'ing2', name: 'Bread Slices', unit: 'pcs', currentStock: 100, minStockLevel: 30 },
+  { id: 'ing3', name: 'Bacon', unit: 'strips', currentStock: 40, minStockLevel: 15 },
+  { id: 'ing4', name: 'Hash Browns', unit: 'pcs', currentStock: 30, minStockLevel: 10 },
+  { id: 'ing5', name: 'Pancakes', unit: 'pcs', currentStock: 25, minStockLevel: 15 },
+  { id: 'ing6', name: 'Maple Syrup', unit: 'ml', currentStock: 500, minStockLevel: 100 },
+  { id: 'ing7', name: 'Chicken', unit: 'g', currentStock: 5000, minStockLevel: 1000 },
+  { id: 'ing8', name: 'Basmati Rice', unit: 'g', currentStock: 10000, minStockLevel: 2000 },
+  { id: 'ing9', name: 'Veggie Patty', unit: 'pcs', currentStock: 20, minStockLevel: 10 },
+  { id: 'ing10', name: 'Burger Bun', unit: 'pcs', currentStock: 40, minStockLevel: 15 },
+  { id: 'ing11', name: 'Tortilla Wrap', unit: 'pcs', currentStock: 30, minStockLevel: 10 },
+  { id: 'ing12', name: 'Potatoes (Fries/Samosa)', unit: 'kg', currentStock: 15, minStockLevel: 5 },
+  { id: 'ing13', name: 'Espresso Shots', unit: 'shots', currentStock: 80, minStockLevel: 20 },
+  { id: 'ing14', name: 'Milk', unit: 'ml', currentStock: 3000, minStockLevel: 1000 },
+  { id: 'ing15', name: 'Oranges', unit: 'pcs', currentStock: 60, minStockLevel: 20 },
+];
+
+export const mockRecipes: Recipe[] = [
+  {
+    menuItemId: '1', // Classic Breakfast
+    ingredients: [
+      { ingredientId: 'ing1', quantity: 2 },
+      { ingredientId: 'ing2', quantity: 2 },
+      { ingredientId: 'ing3', quantity: 3 },
+      { ingredientId: 'ing4', quantity: 2 },
+    ],
+  },
+  {
+    menuItemId: '2', // Pancake Stack
+    ingredients: [
+      { ingredientId: 'ing5', quantity: 3 },
+      { ingredientId: 'ing6', quantity: 50 },
+    ],
+  },
+  {
+    menuItemId: '3', // Chicken Biryani
+    ingredients: [
+      { ingredientId: 'ing7', quantity: 200 },
+      { ingredientId: 'ing8', quantity: 150 },
+    ],
+  },
+  {
+    menuItemId: '4', // Veggie Burger
+    ingredients: [
+      { ingredientId: 'ing9', quantity: 1 },
+      { ingredientId: 'ing10', quantity: 1 },
+    ],
+  },
+  {
+    menuItemId: '5', // Grilled Chicken Wrap
+    ingredients: [
+      { ingredientId: 'ing7', quantity: 150 },
+      { ingredientId: 'ing11', quantity: 1 },
+    ],
+  },
+  {
+    menuItemId: '6', // French Fries
+    ingredients: [
+      { ingredientId: 'ing12', quantity: 0.2 }, // 200g
+    ],
+  },
+  {
+    menuItemId: '7', // Samosa
+    ingredients: [
+      { ingredientId: 'ing12', quantity: 0.05 }, // 50g per samosa
+    ],
+  },
+  {
+    menuItemId: '8', // Cappuccino
+    ingredients: [
+      { ingredientId: 'ing13', quantity: 2 },
+      { ingredientId: 'ing14', quantity: 200 },
+    ],
+  },
+  {
+    menuItemId: '9', // Fresh Orange Juice
+    ingredients: [
+      { ingredientId: 'ing15', quantity: 4 },
+    ],
+  },
+];
+
 export const mockOrders: Order[] = [
   {
     id: 'ORD001',
@@ -179,7 +276,7 @@ export const mockOrders: Order[] = [
     createdAt: new Date(Date.now() - 1000 * 60 * 5),
     userId: 'U001',
     userName: 'Ahmed Hassan',
-    paymentMethod: 'wallet',
+    paymentMethod: 'cod',
   },
   {
     id: 'ORD002',
@@ -192,7 +289,7 @@ export const mockOrders: Order[] = [
     createdAt: new Date(Date.now() - 1000 * 60 * 2),
     userId: 'U002',
     userName: 'Sara Ali',
-    paymentMethod: 'qr',
+    paymentMethod: 'stripe',
   },
   {
     id: 'ORD003',
@@ -205,7 +302,7 @@ export const mockOrders: Order[] = [
     createdAt: new Date(Date.now() - 1000 * 60 * 15),
     userId: 'U003',
     userName: 'Omar Khan',
-    paymentMethod: 'wallet',
+    paymentMethod: 'cod',
   },
   {
     id: 'ORD004',
@@ -218,49 +315,14 @@ export const mockOrders: Order[] = [
     createdAt: new Date(Date.now() - 1000 * 60 * 1),
     userId: 'U004',
     userName: 'Fatima Begum',
-    paymentMethod: 'credit',
+    paymentMethod: 'cod',
   },
 ];
 
-export const mockTransactions: Transaction[] = [
-  {
-    id: 'T001',
-    type: 'credit',
-    amount: 5000,
-    description: 'Wallet top-up',
-    date: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2),
-  },
-  {
-    id: 'T002',
-    type: 'debit',
-    amount: 640,
-    description: 'Order #ORD001',
-    date: new Date(Date.now() - 1000 * 60 * 60 * 24),
-    orderId: 'ORD001',
-  },
-  {
-    id: 'T003',
-    type: 'debit',
-    amount: 450,
-    description: 'Order #ORD005',
-    date: new Date(Date.now() - 1000 * 60 * 60 * 12),
-    orderId: 'ORD005',
-  },
-  {
-    id: 'T004',
-    type: 'credit',
-    amount: 2000,
-    description: 'Wallet top-up',
-    date: new Date(Date.now() - 1000 * 60 * 60 * 6),
-  },
-];
+export const mockTransactions: Transaction[] = [];
 
 export const currentUser: User = {
   id: 'U001',
   name: 'M. Affan Ahmed',
   email: '23sp-052-se@students.uitu.edu.pk',
-  role: 'student',
-  walletBalance: 2500,
-  creditLimit: 5000,
-  creditUsed: 0,
 };

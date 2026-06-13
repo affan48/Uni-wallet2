@@ -7,7 +7,7 @@ import {
   ArrowDown,
   BarChart3
 } from 'lucide-react';
-import { mockOrders, menuItems } from '@/data/mockData';
+import { menuItems } from '@/data/mockData';
 
 const stats = [
   {
@@ -56,7 +56,10 @@ const topItems = [
   { name: 'French Fries', orders: 76, revenue: '$303' },
 ];
 
+import { useOrders } from '@/contexts/OrderContext';
+
 const AdminDashboard = () => {
+  const { orders } = useOrders();
   return (
     <div className="space-y-6">
       {/* Welcome Header */}
@@ -156,7 +159,7 @@ const AdminDashboard = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {mockOrders.map((order) => (
+              {orders.map((order) => (
                 <tr key={order.id} className="hover:bg-secondary/30 transition-colors">
                   <td className="px-5 py-4 font-medium text-foreground">#{order.id}</td>
                   <td className="px-5 py-4 text-foreground">{order.userName}</td>

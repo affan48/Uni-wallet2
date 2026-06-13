@@ -1,7 +1,5 @@
-import { 
+import {
   User, 
-  Wallet2, 
-  CreditCard, 
   Clock, 
   Settings, 
   HelpCircle, 
@@ -13,22 +11,18 @@ import {
   Sun
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { currentUser, mockTransactions } from '@/data/mockData';
+import { currentUser } from '@/data/mockData';
 import { format } from 'date-fns';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTheme } from 'next-themes';
 
 const menuItems = [
-  { icon: Wallet2, label: 'Wallet & Payments', path: '/student/wallet', color: 'bg-primary/10 text-primary' },
-  { icon: CreditCard, label: 'Micro-Credit', path: '/student/credit', color: 'bg-success/10 text-success' },
-  { icon: Clock, label: 'Transaction History', path: '/student/transactions', color: 'bg-accent/10 text-accent' },
   { icon: BellRing, label: 'Notifications', path: '/student/notifications', color: 'bg-warning/10 text-warning' },
   { icon: Settings, label: 'Settings', path: '/student/settings', color: 'bg-muted text-muted-foreground' },
   { icon: HelpCircle, label: 'Help & Support', path: '/student/help', color: 'bg-muted text-muted-foreground' },
 ];
 
 const StudentProfile = () => {
-  const recentTransactions = mockTransactions.slice(0, 3);
   const { setTheme, theme } = useTheme();
   const navigate = useNavigate();
 
@@ -51,69 +45,6 @@ const StudentProfile = () => {
         <h1 className="font-display font-extrabold text-xl text-foreground mb-1">
           {currentUser.name}
         </h1>
-        <p className="text-sm text-muted-foreground mb-6">{currentUser.email}</p>
-        
-        <div className="flex items-center justify-center gap-8">
-          <div className="text-center">
-            <p className="font-display font-extrabold text-2xl text-primary">
-              Rs. {currentUser.walletBalance}
-            </p>
-            <p className="text-xs text-muted-foreground font-medium">Balance</p>
-          </div>
-          <div className="w-px h-12 bg-border" />
-          <div className="text-center">
-            <p className="font-display font-extrabold text-2xl text-success">
-              Rs. {currentUser.creditLimit - currentUser.creditUsed}
-            </p>
-            <p className="text-xs text-muted-foreground font-medium">Credit</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Quick Actions */}
-      <div className="grid grid-cols-2 gap-4">
-        <Button variant="hero" className="h-auto py-5 flex-col gap-2 rounded-2xl">
-          <Wallet2 className="w-6 h-6" />
-          <span className="font-bold">Top Up Wallet</span>
-        </Button>
-        <Button variant="hero-outline" className="h-auto py-5 flex-col gap-2 rounded-2xl">
-          <CreditCard className="w-6 h-6" />
-          <span className="font-bold">Apply Credit</span>
-        </Button>
-      </div>
-
-      {/* Recent Transactions */}
-      <div>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="font-display font-bold text-foreground">Recent Transactions</h2>
-          <Link to="/student/transactions" className="text-sm text-primary font-semibold">
-            See all
-          </Link>
-        </div>
-        <div className="premium-card rounded-2xl divide-y divide-border">
-          {recentTransactions.map((tx) => (
-            <div key={tx.id} className="p-4 flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-lg font-bold ${
-                  tx.type === 'credit' ? 'bg-success/10 text-success' : 'bg-destructive/10 text-destructive'
-                }`}>
-                  {tx.type === 'credit' ? '↓' : '↑'}
-                </div>
-                <div>
-                  <p className="font-semibold text-foreground">{tx.description}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {format(tx.date, 'MMM d, h:mm a')}
-                  </p>
-                </div>
-              </div>
-              <span className={`font-display font-bold text-lg ${
-                tx.type === 'credit' ? 'text-success' : 'text-destructive'
-              }`}>
-                {tx.type === 'credit' ? '+' : '-'}Rs. {tx.amount}
-              </span>
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* Menu Items */}

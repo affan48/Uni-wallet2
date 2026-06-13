@@ -7,7 +7,9 @@ import {
   Menu,
   X,
   Wallet,
-  LogOut
+  LogOut,
+  PackageSearch,
+  QrCode
 } from 'lucide-react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -17,7 +19,9 @@ const sidebarItems = [
   { icon: LayoutDashboard, label: 'Dashboard', path: '/vendor' },
   { icon: ClipboardList, label: 'Orders', path: '/vendor/orders' },
   { icon: DollarSign, label: 'Payments', path: '/vendor/payments' },
+  { icon: PackageSearch, label: 'Inventory', path: '/vendor/inventory' },
   { icon: History, label: 'History', path: '/vendor/history' },
+  { icon: QrCode, label: 'Table QR', path: '/vendor/qr' },
 ];
 
 const VendorLayout = () => {

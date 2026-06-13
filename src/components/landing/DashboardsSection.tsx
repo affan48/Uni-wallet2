@@ -13,8 +13,8 @@ const dashboards = [
   {
     icon: Smartphone,
     title: "Student Mobile App",
-    description: "Browse menus, place orders, manage wallet, track order status, and view transaction history—all from your smartphone.",
-    features: ["QR Menu Scanning", "Digital Wallet", "Order Tracking", "Transaction History"],
+    description: "Browse menus, place orders, choose your payment method, and track order status—all from your smartphone.",
+    features: ["QR Menu Scanning", "Card & COD Payments", "Order Tracking", "Order History"],
     gradient: "from-accent to-warning",
     path: "/student",
   },

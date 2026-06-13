@@ -1,4 +1,4 @@
-import { ScanLine, ShoppingBasket, Wallet2, BellRing, Award, ArrowRight } from "lucide-react";
+import { ScanLine, ShoppingBasket, CreditCard, BellRing, Award, ArrowRight } from "lucide-react";
 
 const steps = [
   {
@@ -21,9 +21,9 @@ const steps = [
   },
   {
     number: "03",
-    icon: Wallet2,
-    title: "Pay Securely",
-    description: "Pay using your digital wallet, QR payment, or micro-credit if your balance is low.",
+    icon: CreditCard,
+    title: "Choose Payment Method",
+    description: "Pay securely via Stripe or choose Cash on Delivery at your table.",
     color: "from-accent to-accent/80",
     bgColor: "bg-accent/10",
     iconColor: "text-accent",

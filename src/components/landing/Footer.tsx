@@ -36,7 +36,7 @@ const Footer = () => {
             </Link>
 
             <p className="text-primary-foreground/70 max-w-xs leading-relaxed">
-              Transforming university canteens with smart digital wallet and order management solutions.
+              Transforming university canteens with smart online ordering and robust management solutions.
             </p>
 
             {/* Contact Info */}

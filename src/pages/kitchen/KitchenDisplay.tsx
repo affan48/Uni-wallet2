@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ChefHat, Clock, CheckCircle, Bell, Maximize2, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { mockOrders, Order } from '@/data/mockData';
+import { useOrders } from '@/contexts/OrderContext';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
@@ -9,24 +9,18 @@ import { ThemeToggleSimple } from '@/components/ThemeToggle';
 
 const KitchenDisplay = () => {
   const navigate = useNavigate();
-  const [orders, setOrders] = useState<Order[]>(mockOrders.filter(o => 
-    o.status === 'paid' || o.status === 'accepted' || o.status === 'preparing'
-  ));
+  const { orders, updateOrderStatus } = useOrders();
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   const preparingOrders = orders.filter((o) => o.status === 'preparing');
-  const pendingOrders = orders.filter((o) => o.status === 'paid' || o.status === 'accepted');
+  const pendingOrders = orders.filter((o) => o.status === 'accepted');
 
   const startPreparing = (orderId: string) => {
-    setOrders((prev) =>
-      prev.map((o) => (o.id === orderId ? { ...o, status: 'preparing' as const } : o))
-    );
-    toast.success(`Started preparing order #${orderId}`);
+    updateOrderStatus(orderId, 'preparing');
   };
 
   const markReady = (orderId: string) => {
-    setOrders((prev) => prev.filter((o) => o.id !== orderId));
-    toast.success(`Order #${orderId} marked as ready!`);
+    updateOrderStatus(orderId, 'ready');
   };
 
   const toggleFullscreen = () => {
@@ -100,7 +94,11 @@ const KitchenDisplay = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-display font-bold text-2xl text-foreground">#{order.id}</p>
-                      <p className="text-sm text-muted-foreground">{order.userName}</p>
+                      {order.tableNumber ? (
+                        <p className="text-sm font-bold text-primary">Table {order.tableNumber} (Dine-in)</p>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">{order.userName}</p>
+                      )}
                     </div>
                     <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-warning text-warning-foreground text-sm font-medium">
                       <Clock className="w-4 h-4" />
@@ -158,7 +156,11 @@ const KitchenDisplay = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-display font-bold text-xl text-foreground">#{order.id}</p>
-                      <p className="text-sm text-muted-foreground">{order.userName}</p>
+                      {order.tableNumber ? (
+                        <p className="text-sm font-bold text-primary">Table {order.tableNumber} (Dine-in)</p>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">{order.userName}</p>
+                      )}
                     </div>
                     <span className="px-3 py-1.5 rounded-full bg-accent/10 text-accent text-sm font-medium">
                       {getTimeSince(order.createdAt)}

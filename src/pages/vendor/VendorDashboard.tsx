@@ -6,7 +6,7 @@ import {
   ArrowUp,
   ArrowDown
 } from 'lucide-react';
-import { mockOrders } from '@/data/mockData';
+// Removed mockOrders import
 
 const stats = [
   {
@@ -43,8 +43,11 @@ const stats = [
   },
 ];
 
+import { useOrders } from '@/contexts/OrderContext';
+
 const VendorDashboard = () => {
-  const recentOrders = mockOrders.slice(0, 5);
+  const { orders } = useOrders();
+  const recentOrders = orders.slice(0, 5);
 
   return (
     <div className="space-y-6">

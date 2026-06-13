@@ -6,7 +6,6 @@ import {
   XCircle,
   Clock
 } from 'lucide-react';
-import { mockOrders } from '@/data/mockData';
 import { format } from 'date-fns';
 
 const paymentStats = [
@@ -15,8 +14,11 @@ const paymentStats = [
   { label: 'Credit Orders', value: '$125.50', count: 5, icon: CreditCard, color: 'bg-warning/10 text-warning' },
 ];
 
+import { useOrders } from '@/contexts/OrderContext';
+
 const VendorPayments = () => {
-  const paidOrders = mockOrders.filter((o) => o.status !== 'placed');
+  const { orders } = useOrders();
+  const paidOrders = orders.filter((o) => o.status !== 'placed');
 
   return (
     <div className="space-y-6">

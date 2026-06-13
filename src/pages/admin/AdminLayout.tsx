@@ -10,7 +10,8 @@ import {
   X,
   Wallet,
   LogOut,
-  Bell
+  Bell,
+  PackageSearch
 } from 'lucide-react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -22,6 +23,7 @@ const sidebarItems = [
   { icon: UtensilsCrossed, label: 'Menu Items', path: '/admin/menu' },
   { icon: ClipboardList, label: 'Orders', path: '/admin/orders' },
   { icon: BarChart3, label: 'Reports', path: '/admin/reports' },
+  { icon: PackageSearch, label: 'Inventory', path: '/admin/inventory' },
   { icon: Settings, label: 'Settings', path: '/admin/settings' },
 ];
 

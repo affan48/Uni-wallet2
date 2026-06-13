@@ -37,7 +37,7 @@ const HeroSection = () => {
 
             {/* Description */}
             <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-xl mx-auto lg:mx-0 leading-relaxed fade-in-up-delay-2">
-              Transform your university canteen with <span className="font-semibold text-foreground">digital wallet payments</span>, 
+              Transform your university canteen with <span className="font-semibold text-foreground">flexible payment options</span>, 
               QR ordering, real-time tracking, and seamless vendor management—all in one powerful platform.
             </p>
 
@@ -119,7 +119,7 @@ const HeroSection = () => {
                   <CreditCard className="w-5 h-5 lg:w-6 lg:h-6 text-white" />
                 </div>
                 <div>
-                  <p className="font-bold text-foreground text-sm lg:text-base">Wallet Pay</p>
+                  <p className="font-bold text-foreground text-sm lg:text-base">Quick Checkout</p>
                   <p className="text-xs text-muted-foreground">Secure & instant</p>
                 </div>
               </div>

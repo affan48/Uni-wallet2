@@ -1,6 +1,6 @@
 import { 
   ScanLine, 
-  Wallet2, 
+  CreditCard, 
   BadgeDollarSign, 
   BellRing, 
   ChefHat, 
@@ -18,9 +18,9 @@ const features = [
     color: "bg-primary",
   },
   {
-    icon: Wallet2,
-    title: "Digital Wallet",
-    description: "Load funds, pay instantly, and track all your transactions in one secure wallet.",
+    icon: CreditCard,
+    title: "Flexible Payments",
+    description: "Pay conveniently via Stripe or choose Cash on Delivery at your table.",
     color: "bg-success",
   },
   {

@@ -1,9 +1,10 @@
 import { Calendar, Download, Filter } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { mockOrders } from '@/data/mockData';
+import { useOrders } from '@/contexts/OrderContext';
 import { format } from 'date-fns';
 
 const VendorHistory = () => {
+  const { orders } = useOrders();
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -41,7 +42,7 @@ const VendorHistory = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {mockOrders.map((order) => (
+              {orders.map((order) => (
                 <tr key={order.id} className="hover:bg-secondary/30 transition-colors">
                   <td className="px-5 py-4 font-medium text-foreground">#{order.id}</td>
                   <td className="px-5 py-4 text-muted-foreground">

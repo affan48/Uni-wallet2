@@ -1,6 +1,7 @@
-import { Clock, CheckCircle, ChefHat, Package, ArrowRight, Sparkles } from 'lucide-react';
-import { mockOrders } from '@/data/mockData';
-import { format } from 'date-fns';
+import { useEffect, useState } from 'react';
+import { Clock, CheckCircle, ChefHat, Package, ArrowRight, Sparkles, AlertCircle } from 'lucide-react';
+import { useOrders } from '@/contexts/OrderContext';
+import { format, differenceInMinutes, differenceInSeconds } from 'date-fns';
 
 const statusConfig = {
   placed: { icon: Clock, color: 'bg-muted text-muted-foreground', label: 'Order Placed' },
@@ -12,8 +13,16 @@ const statusConfig = {
 };
 
 const StudentOrders = () => {
-  const activeOrders = mockOrders.filter((o) => o.status !== 'collected');
-  const pastOrders = mockOrders.filter((o) => o.status === 'collected');
+  const { orders, kitchenLoad } = useOrders();
+  const activeOrders = orders.filter((o) => o.status !== 'collected');
+  const pastOrders = orders.filter((o) => o.status === 'collected');
+
+  // Trigger a re-render every minute for countdown timers
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setTick((t) => t + 1), 60000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <div className="pb-24 px-4 pt-6 space-y-6">
@@ -22,6 +31,14 @@ const StudentOrders = () => {
         <h1 className="font-display font-extrabold text-2xl text-foreground mb-1">My Orders</h1>
         <p className="text-muted-foreground text-sm">Track your orders in real-time 📦</p>
       </div>
+
+      {/* Kitchen Load Banner */}
+      {kitchenLoad === 'high' && (
+        <div className="bg-destructive/10 border border-destructive/20 text-destructive p-3 rounded-xl flex items-center gap-2">
+          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+          <p className="text-sm font-medium">The kitchen is currently experiencing high load. Expected slight delays in order preparation.</p>
+        </div>
+      )}
 
       {/* Active Orders */}
       {activeOrders.length > 0 && (
@@ -35,6 +52,16 @@ const StudentOrders = () => {
             const StatusIcon = status.icon;
             const steps = ['placed', 'paid', 'preparing', 'ready'];
             const currentIdx = steps.indexOf(order.status);
+            
+            let timeEstimateStr = null;
+            if (order.estimatedReadyTime && ['placed', 'paid', 'accepted', 'preparing'].includes(order.status)) {
+              const mins = differenceInMinutes(order.estimatedReadyTime, new Date());
+              if (mins > 0) {
+                timeEstimateStr = `Ready in approx. ${mins} min${mins > 1 ? 's' : ''}`;
+              } else {
+                timeEstimateStr = 'Almost ready...';
+              }
+            }
 
             return (
               <div
@@ -49,11 +76,21 @@ const StudentOrders = () => {
                       {format(order.createdAt, 'MMM d, h:mm a')}
                     </p>
                   </div>
-                  <div className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold ${status.color}`}>
-                    <StatusIcon className="w-4 h-4" />
-                    {status.label}
+                  <div className={`flex flex-col items-end gap-1`}>
+                    <div className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold ${status.color}`}>
+                      <StatusIcon className="w-4 h-4" />
+                      {status.label}
+                    </div>
                   </div>
                 </div>
+
+                {/* Estimated Time Highlight */}
+                {timeEstimateStr && (
+                  <div className="bg-warning/10 border border-warning/20 p-3 rounded-xl flex items-center justify-center gap-2 text-warning-foreground font-bold">
+                    <Clock className="w-5 h-5 animate-pulse" />
+                    <span>{timeEstimateStr}</span>
+                  </div>
+                )}
 
                 {/* Progress Steps */}
                 <div className="relative pt-2">
